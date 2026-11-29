@@ -3,14 +3,14 @@ session_start();
 include('connect.php');
 
 // Initialize cart array in $_SESSION
-if (!set($_SESSION['cart'])) {
+if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = array();
 }
 
 // Add item to cart
-if (set($_POST['add'])) {
+if (isset($_POST['add'])) {
     $id = $_POST['product_id'];
-    if (set($_SESSION['cart'][$id])) {
+    if (isset($_SESSION['cart'][$id])) {
         $_SESSION['cart'][$id]++;
     } else {
         $_SESSION['cart'][$id] = 1;
@@ -18,14 +18,14 @@ if (set($_POST['add'])) {
 }
 
 // Remove item from cart
-if (set($_GET['remove'])) {
+if (isset($_GET['remove'])) {
     $id = $_GET['remove'];
     unset($_SESSION['cart'][$id]);
 }
 
 // Process Checkout
 $order_message = "";
-if (set($_POST['checkout']) && !empty_cart($_SESSION['cart'])) {
+if (isset($_POST['checkout']) && !empty_cart($_SESSION['cart'])) {
     $customer_name = $_POST['customer_name'];
     $customer_email = $_POST['customer_email'];
     $shipping_address = $_POST['shipping_address'];
