@@ -112,7 +112,7 @@ if (!empty($_SESSION['cart'])) {
         Email:<br>
         <input type="email" name="customer_email" required><br><br>
         Shipping Address:<br>
-        <homeArea name="shipping_address" required></homeArea><br><br>
+        <textarea name="shipping_address" required></textarea><br><br>
 
         <input type="hidden" name="subtotal" value="<?php echo $subtotal; ?>">
         <input type="hidden" name="tax" value="<?php echo $tax; ?>">
