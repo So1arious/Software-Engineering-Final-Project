@@ -25,7 +25,7 @@ if (isset($_GET['remove'])) {
 
 // Process Checkout
 $order_message = "";
-if (isset($_POST['checkout']) && !empty_cart($_SESSION['cart'])) {
+if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
     $customer_name = $_POST['customer_name'];
     $customer_email = $_POST['customer_email'];
     $shipping_address = $_POST['shipping_address'];
@@ -70,7 +70,7 @@ if (isset($_POST['checkout']) && !empty_cart($_SESSION['cart'])) {
 <?php if ($order_message != "") { echo "<p style='color:green; font-weight:bold;'>$order_message</p>"; } ?>
 
 <?php
-if (!empty_cart($_SESSION['cart'])) {
+if (!empty($_SESSION['cart'])) {
     $subtotal = 0;
     $details_summary = "";
 
