@@ -3,14 +3,14 @@ session_start();
 include('connect.php');
 
 // Initialize cart array in $_SESSION
-if (!isset($_SESSION['cart'])) {
+if (!set($_SESSION['cart'])) {
     $_SESSION['cart'] = array();
 }
 
 // Add item to cart
-if (isset($_POST['add'])) {
+if (set($_POST['add'])) {
     $id = $_POST['product_id'];
-    if (isset($_SESSION['cart'][$id])) {
+    if (set($_SESSION['cart'][$id])) {
         $_SESSION['cart'][$id]++;
     } else {
         $_SESSION['cart'][$id] = 1;
@@ -18,14 +18,14 @@ if (isset($_POST['add'])) {
 }
 
 // Remove item from cart
-if (isset($_GET['remove'])) {
+if (set($_GET['remove'])) {
     $id = $_GET['remove'];
     unset($_SESSION['cart'][$id]);
 }
 
 // Process Checkout
 $order_message = "";
-if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
+if (set($_POST['checkout']) && !empty_cart($_SESSION['cart'])) {
     $customer_name = $_POST['customer_name'];
     $customer_email = $_POST['customer_email'];
     $shipping_address = $_POST['shipping_address'];
@@ -70,7 +70,7 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
 <?php if ($order_message != "") { echo "<p style='color:green; font-weight:bold;'>$order_message</p>"; } ?>
 
 <?php
-if (!empty($_SESSION['cart'])) {
+if (!empty_cart($_SESSION['cart'])) {
     $subtotal = 0;
     $details_summary = "";
 
@@ -96,7 +96,7 @@ if (!empty($_SESSION['cart'])) {
         }
     }
 
-    $tax = $subtotal * 0.07; // 7% sales tax
+    $tax = $subtotal * 0.06625; // 7% sales tax
     $total = $subtotal + $tax;
 
     echo "</table>";
@@ -112,7 +112,7 @@ if (!empty($_SESSION['cart'])) {
         Email:<br>
         <input type="email" name="customer_email" required><br><br>
         Shipping Address:<br>
-        <textarea name="shipping_address" required></textarea><br><br>
+        <homeArea name="shipping_address" required></homeArea><br><br>
 
         <input type="hidden" name="subtotal" value="<?php echo $subtotal; ?>">
         <input type="hidden" name="tax" value="<?php echo $tax; ?>">
@@ -124,7 +124,7 @@ if (!empty($_SESSION['cart'])) {
 
 <?php
 } else {
-    echo "<p>Your cart is empty.</p>";
+    echo "<p>Your cart is currently empty.</p>";
 }
 $conn->close();
 ?>
