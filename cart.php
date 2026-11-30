@@ -110,7 +110,8 @@ if (!empty($_SESSION['cart'])) {
         Full Name:<br>
         <input type="text" name="customer_name" required><br><br>
         Email:<br>
-        <input type="email" name="customer_email" required><br><br>
+        <input type="email" name="customer_email" required><br><br> //Words
+        <label for="Shipping Address">Shipping Address:</label><br>
         Shipping Address:<br>
         <textarea name="shipping_address" required></textarea><br><br>
 
