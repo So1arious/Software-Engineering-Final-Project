@@ -16,7 +16,7 @@ $result = mysqli_query($conn, $sql);
 <html>
 <head>
     <title>Solfage Music Shop</title>
-    <link rel="stylesheet" href="../Frontend/shop_style.css">
+    <link rel="stylesheet" href="..SE-Final-Peoject/shop_style.css">
 </head>
 <body>
 
