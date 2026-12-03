@@ -95,15 +95,15 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
         Category:
         <select name="category">
             <option value="">All Instruments</option>
-            //Clarinet,Flutes,and Saxophone
+            <!-- Clarinet,Flutes,and Saxophone -->
             <option label="Woodwinds">Woodwinds</option>
-            //Trumpts,Trombone
+            <!-- Trumpts,Trombone -->
             <option label="Brass">Brass</option>
-            //Guitars,Violin
+            <!-- Guitars,Violin -->
             <option value="Strings">Strings</option>
-            //Drums
+            <!-- Drums -->
             <option value="Percussion">Percussion</option>
-            //Keyboards
+            <!-- Keyboards -->
             <option value="Keyboards">Keyboards</option>
         </select><br><br>
         Description:<br>
