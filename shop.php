@@ -33,15 +33,16 @@ $result = mysqli_query($conn, $sql);
     Filter by Category:
     <select name="category">
         <option value="">All Instruments</option>
-        <option value="Clarinet">Clarinet</option>
-        <option value="Drums">Drums</option>
-        <option value="Flutes">Flutes</option>
-        <option value="Guitars">Guitars</option>
-        <option value="Keyboards">Keyboards</option>
-        <option value="Trumpts">Trumpts</option>
-        <option value="Trombone">Trombone</option>
-        <option value="Saxaphone">Saxaphone</option>
-        <option value="Violin">Violin</option>
+            <!-- Clarinet,Flutes,and Saxophone -->
+            <option label="Woodwinds">Woodwinds</option>
+            <!-- Trumpts,Trombone -->
+            <option label="Brass">Brass</option>
+            <!-- Guitars,Violin -->
+            <option value="Strings">Strings</option>
+            <!-- Drums -->
+            <option value="Percussion">Percussion</option>
+            <!-- Keyboards -->
+            <option value="Keyboards">Keyboards</option>
     </select>
     <input type="submit" value="Filter">
 </form>
