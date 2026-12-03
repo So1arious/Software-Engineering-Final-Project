@@ -22,9 +22,9 @@ $result = mysqli_query($conn, $sql);
 
 <div class="nav">
     <a href="https://www.fontspace.com/category/music"><img src="https://see.fontimg.com/api/rf5/aAzK/ZjQyYmFjMGI5YWI1NDlhYzgwYTVlNjJjMzEyNjk1OTUudHRm/U29sZmVnZSBNdXNpYyBTaG9w/alphamusicman.png?r=fs&h=65&w=1000&fg=000000&bg=FFFFFF&tb=1&s=65" alt="Music fonts"></a>
-    <a href="shop.php">Shop</a>
-    <a href="cart.php">Cart (<?php echo isset($_SESSION['cart']) ? array_sum($_SESSION['cart']) : 0; ?>)</a>
-    <a href="admin.php">Admin Login</a>
+    //<a href="shop.php">Shop</a>
+    <a href="http://localhost/SE-Final-Project/cart.php">Cart (<?php echo isset($_SESSION['cart']) ? array_sum($_SESSION['cart']) : 0; ?>)</a>
+    <a href="http://localhost/SE-Final-Project/admin.php">Admin Login</a>
 </div>
 
 <h1>Music Instrument Shop</h1>
