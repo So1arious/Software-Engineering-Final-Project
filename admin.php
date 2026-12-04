@@ -2,11 +2,11 @@
 session_start();
 include('connect.php');
 
-// Hardcoded Admin Credentials (Lecture: Login Page Example)
+// Hardcoded Admin Credentials
 $admin_user = "admin";
 $admin_pass = "music123";
 
-// Handle Logout (Lecture: Destroying a Session)
+// Handle Logout
 if (isset($_GET['logout'])) {
     session_unset();
     session_destroy();
@@ -24,7 +24,7 @@ if (isset($_POST['login'])) {
     }
 }
 
-// Handle Add Instrument (Lecture: INSERT INTO)
+// Handle Add Instrument + Image Upload
 $msg = "";
 if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     if (isset($_POST['add_product'])) {
@@ -33,19 +33,54 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
         $description = $_POST['description'];
         $price = $_POST['price'];
         $stock = $_POST['stock_quantity'];
-        $image_url = $_POST['image_url'];
+        $image_url = $_POST['image_url']; // Default to manual URL if typed
+        $uploadOk = 1;
 
-        $sql = "INSERT INTO products (name, category, description, price, stock_quantity, image_url)
-                VALUES ('$name', '$category', '$description', $price, $stock, '$image_url')";
+        // Check if an image file was uploaded
+        if (isset($_FILES["fileToUpload"]) && $_FILES["fileToUpload"]["error"] === 0) {
+            $target_dir = "uploads/";
+            $file_name = time() . "_" . basename($_FILES["fileToUpload"]["name"]); // Prefix timestamp to avoid overwrite
+            $target_file = $target_dir . $file_name;
+            $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
 
-        if ($conn->query($sql) === TRUE) {
-            $msg = "New instrument added successfully!";
-        } else {
-            $msg = "Error: " . $conn->error;
+            // Validate actual image
+            $check = getimagesize($_FILES["fileToUpload"]["tmp_name"]);
+            if ($check === false) {
+                $msg = "Error: File is not a valid image.";
+                $uploadOk = 0;
+            } elseif ($_FILES["fileToUpload"]["size"] > 2000000) { // 2MB limit
+                $msg = "Error: File is too large (max 2MB).";
+                $uploadOk = 0;
+            } elseif (!in_array($imageFileType, ["jpg", "jpeg", "png", "gif"])) {
+                $msg = "Error: Only JPG, JPEG, PNG & GIF files are allowed.";
+                $uploadOk = 0;
+            }
+
+            // Move file into uploads/ folder and set $image_url to its path
+            if ($uploadOk == 1) {
+                if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $target_file)) {
+                    $image_url = $target_file;
+                } else {
+                    $msg = "Error: Failed to move uploaded file. Make sure the 'uploads/' folder exists.";
+                    $uploadOk = 0;
+                }
+            }
+        }
+
+        // Only insert into database if upload succeeded (or no file was attached)
+        if ($uploadOk == 1) {
+            $sql = "INSERT INTO products (name, category, description, price, stock_quantity, image_url)
+                    VALUES ('$name', '$category', '$description', $price, $stock, '$image_url')";
+
+            if ($conn->query($sql) === TRUE) {
+                $msg = "New instrument added successfully!";
+            } else {
+                $msg = "Database Error: " . $conn->error;
+            }
         }
     }
 
-    // Handle Delete Instrument (Lecture: DELETE FROM ... WHERE)
+    // Handle Delete Instrument
     if (isset($_GET['delete'])) {
         $del_id = $_GET['delete'];
         $sql = "DELETE FROM products WHERE id=$del_id";
@@ -61,15 +96,16 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
 <html>
 <head>
     <title>Admin Panel - Music Shop</title>
+    <link rel="stylesheet" href="style.css">
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; }
         table { border-collapse: collapse; width: 80%; margin-top: 20px; }
         th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
     </style>
 </head>
-<body>
+<body class="admin-page">
 
-<a href="http://localhost/SE-Final-Project/shop.php">&larr; Back to Shop</a>
+<a href="shop.php">&larr; Back to Shop</a>
 
 <?php if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] == false): ?>
 
@@ -90,27 +126,27 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     <?php if ($msg != "") echo "<p style='color:green; font-weight:bold;'>$msg</p>"; ?>
 
     <h3>Add New Instrument</h3>
-    <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+    <!-- Added enctype="multipart/form-data" (no leading space!) -->
+    <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" enctype="multipart/form-data">
         Name: <input type="text" name="name" required><br><br>
         Category:
         <select name="category">
             <option value="">All Instruments</option>
-            <!-- Clarinet,Flutes,and Saxophone -->
-            <option label="Woodwinds">Woodwinds</option>
-            <!-- Trumpts,Trombone -->
-            <option label="Brass">Brass</option>
-            <!-- Guitars,Violin -->
+            <!-- Fixed: added value attributes to Woodwinds and Brass -->
+            <option value="Woodwinds">Woodwinds</option>
+            <option value="Brass">Brass</option>
             <option value="Strings">Strings</option>
-            <!-- Drums -->
             <option value="Percussion">Percussion</option>
-            <!-- Keyboards -->
             <option value="Keyboards">Keyboards</option>
         </select><br><br>
         Description:<br>
         <textarea name="description" required></textarea><br><br>
         Price: <input type="number" step="0.01" name="price" required><br><br>
         Stock Quantity: <input type="number" name="stock_quantity" required><br><br>
-        Image URL (optional): <input type="text" name="image_url"><br><br>
+
+        Upload Image: <input type="file" name="fileToUpload" accept="image/*"><br><br>
+        Or Image URL (optional): <input type="text" name="image_url"><br><br>
+
         <input type="submit" name="add_product" value="Add Instrument">
     </form>
 
@@ -118,6 +154,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     <table>
         <tr>
             <th>ID</th>
+            <th>Image</th>
             <th>Name</th>
             <th>Category</th>
             <th>Price</th>
@@ -131,6 +168,13 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
             while ($row = $result->fetch_assoc()) {
                 echo "<tr>";
                 echo "<td>" . $row["id"] . "</td>";
+                echo "<td>";
+                if (!empty($row["image_url"])) {
+                    echo "<img src='" . htmlspecialchars($row["image_url"]) . "' width='50' alt='Instrument'>";
+                } else {
+                    echo "No Image";
+                }
+                echo "</td>";
                 echo "<td>" . $row["name"] . "</td>";
                 echo "<td>" . $row["category"] . "</td>";
                 echo "<td>$" . $row["price"] . "</td>";
@@ -143,11 +187,6 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     </table>
 
 <?php endif; $conn->close(); ?>
-
-<form action="upload.php" method="POST" enctype=" multipart/form-data">
-	<input type="file" name="file">
-    <button type="submit" name="submit">UPLOAD</button>
-</form>
 
 </body>
 </html>
