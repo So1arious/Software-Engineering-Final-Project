@@ -1,47 +1,35 @@
 <?php
-include('dbconnection.php');
-
-if (isset($_POST['submit'])) {
-    // 1. Fixed $_FILES (plural) and matched name="image"
-    $file_name = basename($_FILES['image']['name']);
-    $tempname  = $_FILES['image']['tmp_name'];
-    $folder    = 'Images/' . $file_name;
-
-    // 2. Fixed column name to match your table structure ('filename')
-    $query = mysqli_query($con, "INSERT INTO images (filename) VALUES ('$file_name')");
-
-    if ($query && move_uploaded_file($tempname, $folder)) {
-        echo "<h2>File uploaded successfully</h2>";
-    } else {
-        echo "<h2>File not uploaded: " . mysqli_error($con) . "</h2>";
+// Upload.php - Helper function for admin.php
+function uploadProductImage($fileInput) {
+    // Return empty string if no file was selected
+    if (!isset($fileInput) || $fileInput['error'] === UPLOAD_ERR_NO_FILE) {
+        return "";
     }
+
+    if ($fileInput['error'] !== UPLOAD_ERR_OK) {
+        return false;
+    }
+
+    $target_dir = "Images/";
+    $file_name  = time() . "_" . basename($fileInput["name"]); // Prevents duplicate names overwriting
+    $target_file = $target_dir . $file_name;
+    $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+
+    // Verify it is a real image
+    $check = getimagesize($fileInput["tmp_name"]);
+    if ($check === false) {
+        return false;
+    }
+
+    // Allow common image formats
+    if (!in_array($imageFileType, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+        return false;
+    }
+
+    if (move_uploaded_file($fileInput["tmp_name"], $target_file)) {
+        return $target_file; // Returns e.g. "Images/1733340000_guitar.png"
+    }
+
+    return false;
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Upload</title>
-</head>
-<body>
-  <form method="POST" enctype="multipart/form-data">
-    <!-- 3. Changed type="image" to type="file" and name="image" -->
-    <input type="file" name="image" accept="image/*" required />
-    <br /><br />
-    <!-- 4. Fixed </button> typo -->
-    <button type="submit" name="submit">Submit</button>
-  </form>
-
-  <div>
-      <?php
-        $res = mysqli_query($con, "SELECT * FROM images");
-        while ($row = mysqli_fetch_assoc($res)) {
-      ?>    
-      <!-- 5. Changed $row['image'] to $row['filename'] -->
-      <img src="Images/<?php echo htmlspecialchars($row['filename']); ?>" style="max-width: 200px; margin: 10px;" />
-      <?php } ?>    
-  </div>
-</body>
-</html>
