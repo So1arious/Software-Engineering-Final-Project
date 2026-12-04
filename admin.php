@@ -88,7 +88,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     <h1>Admin Inventory Management</h1>
     <p><a href="admin.php?logout=true">Logout</a></p>
     <?php if ($msg != "") echo "<p style='color:green; font-weight:bold;'>$msg</p>"; ?>
-//*
+
     <h3>Add New Instrument</h3>
     <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         Name: <input type="text" name="name" required><br><br>
@@ -113,7 +113,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
         Image URL (optional): <input type="text" name="image_url"><br><br>
         <input type="submit" name="add_product" value="Add Instrument">
     </form>
-*//
+
     <h3>Current Inventory</h3>
     <table>
         <tr>
