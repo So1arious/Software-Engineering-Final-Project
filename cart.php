@@ -107,7 +107,7 @@ if (!empty($_SESSION['cart'])) {
     echo "<p>Subtotal: $" . number_format($subtotal, 2) . "</p>";
     echo "<p>Tax (6.625%): $" . number_format($tax, 2) . "</p>";
     echo "<h3>Total: $" . number_format($total, 2) . "</h3>";
-    echo "</div>" // check if it works
+    echo "</div>" // Must add to only include on top rather than include cart-checkout-box
 ?>
 <div class = "cart-checkout-box">
     <h2>Checkout</h2>
