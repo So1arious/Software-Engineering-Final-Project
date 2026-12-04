@@ -55,6 +55,7 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="style.css">
     <title>Shopping Cart</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; }
