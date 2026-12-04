@@ -111,7 +111,6 @@ if (!empty($_SESSION['cart'])) {
         <input type="text" name="customer_name" required><br><br>
         Email:<br>
         <input type="email" name="customer_email" required><br><br>
-        <p>Shipping Address:</p>
         Shipping Address:<br>
         <textarea name="shipping_address" required></textarea><br><br>
 
