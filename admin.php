@@ -1,8 +1,8 @@
 <?php
 session_start();
 include('connect.php');
+include('Upload.php'); // Load your upload helper
 
-// Hardcoded Admin Credentials
 $admin_user = "admin";
 $admin_pass = "music123";
 
@@ -24,8 +24,9 @@ if (isset($_POST['login'])) {
     }
 }
 
-// Handle Add Instrument + Image Upload
+// Handle Add Instrument
 $msg = "";
+$error_msg = "";
 if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     if (isset($_POST['add_product'])) {
         $name = $_POST['name'];
@@ -33,28 +34,27 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
         $description = $_POST['description'];
         $price = $_POST['price'];
         $stock = $_POST['stock_quantity'];
-        $image_url = $_POST['image_url']; // Default to optional text URL
+        $image_url = $_POST['image_url']; // Fallback if a URL is typed
 
-        // Check if a file was uploaded using your Images/ folder pattern
-        if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
-            $file_name = basename($_FILES['image']['name']);
-            $tempname  = $_FILES['image']['tmp_name'];
-            $folder    = 'Images/' . $file_name;
-
-            if (move_uploaded_file($tempname, $folder)) {
-                $image_url = $folder; // Saves "Images/guitar.png" into products.image_url
+        // Call Upload.php function if a file was chosen
+        if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+            $uploaded_path = uploadProductImage($_FILES['image']);
+            if ($uploaded_path !== false) {
+                $image_url = $uploaded_path;
             } else {
-                $msg = "Error uploading file. Make sure the 'Images' folder exists.";
+                $error_msg = "Image upload failed. Check that 'Images/' exists and the file is JPG/PNG/GIF.";
             }
         }
 
-        $sql = "INSERT INTO products (name, category, description, price, stock_quantity, image_url)
-                VALUES ('$name', '$category', '$description', $price, $stock, '$image_url')";
+        if ($error_msg == "") {
+            $sql = "INSERT INTO products (name, category, description, price, stock_quantity, image_url)
+                    VALUES ('$name', '$category', '$description', $price, $stock, '$image_url')";
 
-        if ($conn->query($sql) === TRUE) {
-            $msg = "New instrument added successfully!";
-        } else {
-            $msg = "Error: " . $conn->error;
+            if ($conn->query($sql) === TRUE) {
+                $msg = "New instrument added successfully!";
+            } else {
+                $error_msg = "Error: " . $conn->error;
+            }
         }
     }
 
@@ -65,7 +65,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
         if ($conn->query($sql) === TRUE) {
             $msg = "Instrument deleted successfully!";
         } else {
-            $msg = "Error deleting record: " . $conn->error;
+            $error_msg = "Error deleting record: " . $conn->error;
         }
     }
 }
@@ -82,7 +82,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
 </head>
 <body>
 
-<a href="http://localhost/SE-Final-Project/shop.php">&larr; Back to Shop</a>
+<a href="shop.php">&larr; Back to Shop</a>
 
 <?php if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] == false): ?>
 
@@ -101,6 +101,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     <h1>Admin Inventory Management</h1>
     <p><a href="admin.php?logout=true">Logout</a></p>
     <?php if ($msg != "") echo "<p style='color:green; font-weight:bold;'>$msg</p>"; ?>
+    <?php if ($error_msg != "") echo "<p style='color:red; font-weight:bold;'>$error_msg</p>"; ?>
 
     <h3>Add New Instrument</h3>
     <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" enctype="multipart/form-data">
@@ -118,8 +119,10 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
         <textarea name="description" required></textarea><br><br>
         Price: <input type="number" step="0.01" name="price" required><br><br>
         Stock Quantity: <input type="number" name="stock_quantity" required><br><br>
+        
         Upload Image: <input type="file" name="image" accept="image/*"><br><br>
         Or Image URL (optional): <input type="text" name="image_url"><br><br>
+        
         <input type="submit" name="add_product" value="Add Instrument">
     </form>
 
