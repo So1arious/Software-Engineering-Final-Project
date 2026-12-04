@@ -107,7 +107,7 @@ if (!empty($_SESSION['cart'])) {
     echo "<p>Tax (6.625%): $" . number_format($tax, 2) . "</p>";
     echo "<h3>Total: $" . number_format($total, 2) . "</h3>";
 ?>
-
+<div class = "cart-checkout-box"
     <h2>Checkout</h2>
     <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         Full Name:<br>
@@ -124,7 +124,7 @@ if (!empty($_SESSION['cart'])) {
 
         <input type="submit" name="checkout" value="Place Order">
     </form>
-
+</div>
 <?php
 } else {
     echo "<p>Your cart is currently empty.</p>";
