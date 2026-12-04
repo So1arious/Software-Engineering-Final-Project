@@ -23,8 +23,8 @@ $selected_category = isset($_GET['category']) ? $_GET['category'] : '';
 <body>
 
 <div class="nav">
+    <a href="admin.php">Admin</a>
     <a href="cart.php">Cart (<?php echo isset($_SESSION['cart']) ? array_sum($_SESSION['cart']) : 0; ?>)</a>
-    <a href="admin.php"></a>
 </div>
 
 <div class="intro-box">
