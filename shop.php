@@ -14,13 +14,11 @@ $result = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
 <html>
-<head>
+<body>
 <div class="intro-box">
     <title>Solfage Music Shop</title>
-    <link rel="stylesheet" href="..SE-Final-Peoject/shop_style.css">
-</div>	
-</head>
-<body>
+    <link rel="stylesheet" href="style.css">
+</div>		
 
 <div class="nav"> <!-- Changed from "nav" to "navbar" and moved into body -->
     <a href="https://www.fontspace.com/category/music"><img src="https://see.fontimg.com/api/rf5/aAzK/ZjQyYmFjMGI5YWI1NDlhYzgwYTVlNjJjMzEyNjk1OTUudHRm/U29sZmVnZSBNdXNpYyBTaG9w/alphamusicman.png?r=fs&h=65&w=1000&fg=000000&bg=FFFFFF&tb=1&s=65" alt="Music fonts"></a>
@@ -36,9 +34,9 @@ $result = mysqli_query($conn, $sql);
     <select name="category">
         <option value="">All Instruments</option>
             <!-- Clarinet,Flutes,and Saxophone -->
-            <option label="Woodwinds">Woodwinds</option>
+            <option value="Woodwinds">Woodwinds</option>
             <!-- Trumpts,Trombone -->
-            <option label="Brass">Brass</option>
+            <option value="Brass">Brass</option>
             <!-- Guitars,Violin -->
             <option value="Strings">Strings</option>
             <!-- Drums -->
@@ -51,17 +49,29 @@ $result = mysqli_query($conn, $sql);
 <br>
 
 <!-- product-card template -->
-<div class="product-card">
+<div class="product">
     <img src="" alt="">
-    <h3 class="product-title"></h3>
-    <p class="product-category"></p>
-    <p class="product-description"></p>
-    <p class="product-price"></p>
-    <p class="product-stock"></p>
-    <form method="POST" action="cart.php">
-        <input type="hidden" name="product_id" value="">
-        <input type="submit" name="add" value="Add to Cart">
-    </form>
+    <?php if ($result && $result->num_rows > 0): ?>
+        <?php while ($row = $result->fetch_assoc()): ?>
+            <div class="product-card">
+                <?php if (!empty($row['image_url'])): ?>
+                    <img src="<?php echo htmlspecialchars($row['image_url']); ?>" alt="<?php echo htmlspecialchars($row['name']); ?>">
+                <?php endif; ?>
+                <h3 class="product-title"><?php echo htmlspecialchars($row['name']); ?></h3>
+                <p class="product-category">Category: <?php echo htmlspecialchars($row['category']); ?></p>
+                <p class="product-description"><?php echo htmlspecialchars($row['description']); ?></p>
+                <p class="product-price"><strong>Price: $<?php echo number_format((float)$row['price'], 2); ?></strong></p>
+                <p class="product-stock">In Stock: <?php echo (int)$row['stock_quantity']; ?></p>
+
+                <form method="POST" action="cart.php">
+                    <input type="hidden" name="product_id" value="<?php echo (int)$row['id']; ?>">
+                    <input type="submit" name="add" value="Add to Cart" <?php if ((int)$row['stock_quantity'] <= 0) echo 'disabled'; ?>>
+                </form>
+            </div>
+        <?php endwhile; ?>
+    <?php else: ?>
+        <p>No instruments found in this category.</p>
+    <?php endif; ?>
 </div>
 
 <?php
