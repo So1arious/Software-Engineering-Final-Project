@@ -15,8 +15,10 @@ $result = mysqli_query($conn, $sql);
 <!DOCTYPE html>
 <html>
 <head>
+<div class="intro-box">
     <title>Solfage Music Shop</title>
     <link rel="stylesheet" href="..SE-Final-Peoject/shop_style.css">
+</div>	
 </head>
 <body>
 
@@ -47,6 +49,20 @@ $result = mysqli_query($conn, $sql);
     <input type="submit" value="Filter">
 </form>
 <br>
+
+<!-- product-card template -->
+<div class="product-card">
+    <img src="" alt="">
+    <h3 class="product-title"></h3>
+    <p class="product-category"></p>
+    <p class="product-description"></p>
+    <p class="product-price"></p>
+    <p class="product-stock"></p>
+    <form method="POST" action="cart.php">
+        <input type="hidden" name="product_id" value="">
+        <input type="submit" name="add" value="Add to Cart">
+    </form>
+</div>
 
 <?php
 // Display products using mysqli_num_rows and mysqli_fetch_assoc
