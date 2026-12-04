@@ -144,27 +144,10 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
 
 <?php endif; $conn->close(); ?>
 
-<?php
-$target_dir = "uploads/";
-$target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
-$uploadOk = 1;
-$imageFileType = strtolower(pathinfo($target_file,PATHINFO_EXTENSION));
-// Check if image file is a actual image or fake image
-if(isset($_POST["submit"])) {
-  if ($_FILES["fileToUpload"]["error"] !== UPLOAD_ERR_OK) {
-    echo "Sorry, no file was uploaded, or the file is too large.";
-    exit;
-  }
-  $check = getimagesize($_FILES["fileToUpload"]["tmp_name"]);
-  if($check !== false) {
-    echo "File is an image - " . $check["mime"] . ".";
-    $uploadOk = 1;
-  } else {
-    echo "File is not an image.";
-    $uploadOk = 0;
-  }
-}
-?>
+<form action="upload.php" method="POST" enctype=" multipart/form-data">
+	<input type="file" name="file">
+    <button type="submit" name="submit">UPLOAD</button>
+</form>
 
 </body>
 </html>
