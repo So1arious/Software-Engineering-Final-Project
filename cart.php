@@ -55,18 +55,20 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
     <title>Shopping Cart</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        table { border-collapse: collapse; width: 60%; margin-bottom: 20px; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="cart-page">
 
-<a href="http://localhost/SE-Final-Project/shop.php">&larr; Back to Shop</a>
-<h1>Your Shopping Cart</h1>
+<div class="nav">
+    <a href="shop.php">&larr; Back to Shop</a>
+    <a href="admin.php">Admin</a>
+</div>
+
+<div class="intro-box">
+    <h1>Your Shopping Cart</h1>
+</div>
 
 <?php if ($order_message != "") { echo "<p style='color:green; font-weight:bold;'>$order_message</p>"; } ?>
 
@@ -97,12 +99,12 @@ if (!empty($_SESSION['cart'])) {
         }
     }
 
-    $tax = $subtotal * 0.06625; // 7% sales tax
+    $tax = $subtotal * 0.06625; // 6.625% sales tax
     $total = $subtotal + $tax;
 
     echo "</table>";
     echo "<p>Subtotal: $" . number_format($subtotal, 2) . "</p>";
-    echo "<p>Tax (7%): $" . number_format($tax, 2) . "</p>";
+    echo "<p>Tax (6.625%): $" . number_format($tax, 2) . "</p>";
     echo "<h3>Total: $" . number_format($total, 2) . "</h3>";
 ?>
 
