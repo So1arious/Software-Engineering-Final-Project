@@ -143,7 +143,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
     </table>
 
 <?php endif; $conn->close(); ?>
-// Using W3S
+
 <?php
 $target_dir = "uploads/";
 $target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
