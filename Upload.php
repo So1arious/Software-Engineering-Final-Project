@@ -29,4 +29,12 @@
     <br /><br />
     <button type="submit" name="submit">Submit</button>button>
   </form>
+  <div>
+      <?php
+        $res = mysqli_query($con, "select * from images");
+        while($row = mysqli_fetch_assoc($res)) {
+      ?>    
+      <img src="Images/<?php echo $row['image'] ?>" />
+      <?php } ?>    
+  </div>
 </body>
