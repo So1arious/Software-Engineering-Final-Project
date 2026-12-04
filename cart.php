@@ -77,6 +77,7 @@ if (!empty($_SESSION['cart'])) {
     $subtotal = 0;
     $details_summary = "";
 
+    echo "<div class='cart-summary-box'>"; // Use for CSS on PHP
     echo "<table>";
     echo "<tr><th>Instrument</th><th>Price</th><th>Quantity</th><th>Line Total</th><th>Action</th></tr>";
 
