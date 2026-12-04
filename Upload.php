@@ -1,3 +1,20 @@
+<?php
+  include('dbconnection.php');
+  if(isset($_POST['submit'])) {
+    $file = $_FILE['image']['name'];
+    $tempname = $_FILE['image']['tmp_name'];
+    $folder = 'Images/'.$file_name;
+
+    $query = mysqli_query($con, "Insert into images (file) value ('$file_name')");
+
+    if(move_uploaded_file($tempname, $folder)) {
+      echo "<h2>File uploaded successfully</h2>";
+    } else {
+      echo "<h2>File not uploaded</h2>";
+    }
+  }   
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
