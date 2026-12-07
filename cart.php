@@ -58,6 +58,17 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
     <meta charset="UTF-8">
     <title>Shopping Cart</title>
     <link rel="stylesheet" href="style.css">
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+       (function(){
+          emailjs.init({
+            publicKey: "YOUR_PUBLIC_KEY",
+          });
+       })();
+    </script>
+    <script src="script.js"></script>
 </head>
 <body class="cart-page">
 
@@ -111,7 +122,7 @@ if (!empty($_SESSION['cart'])) {
 ?>
 <div class="cart-checkout-box">
     <h2>Checkout</h2>
-    <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+    <form id="checkout-form" method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         Full Name:<br>
         <input type="text" name="customer_name" required><br><br>
         Email:<br>
@@ -137,5 +148,3 @@ $conn->close();
 </body>
 </html>
 
-</body>
-</html>
