@@ -26,33 +26,6 @@ if (isset($_GET['remove'])) {
 // Process Checkout
 $order_message = "";
 if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
-    $customer_name = $_POST['customer_name'];
-    $customer_email = $_POST['customer_email'];
-    $shipping_address = $_POST['shipping_address'];
-    $subtotal = $_POST['subtotal'];
-    $tax = $_POST['tax'];
-    $total = $_POST['total'];
-    $order_details = $_POST['order_details'];
-
-    // Insert order into database (Lecture: Add Data to a Database Table)
-    $sql = "INSERT INTO orders (customer_name, customer_email, shipping_address, order_details, subtotal, tax, total)
-            VALUES ('$customer_name', '$customer_email', '$shipping_address', '$order_details', $subtotal, $tax, $total)";
-
-    if ($conn->query($sql) === TRUE) {
-        // Deduct stock for each item purchased
-        foreach ($_SESSION['cart'] as $pid => $qty) {
-            $update_sql = "UPDATE products SET stock_quantity = stock_quantity - $qty WHERE id = $pid";
-            $conn->query($update_sql);
-        }
-        // Clear cart session
-        unset($_SESSION['cart']);
-        $order_message = "Order placed successfully! Thank you, $customer_name.";
-    } else {
-        $order_message = "Error: " . $conn->error;
-    }
-    // Check (then delete)
-    $order_message = "";
-if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
     $customer_name = mysqli_real_escape_string($conn, $_POST['customer_name']);
     $customer_email = mysqli_real_escape_string($conn, $_POST['customer_email']);
     $shipping_address = mysqli_real_escape_string($conn, $_POST['shipping_address']);
@@ -98,7 +71,7 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
         unset($_SESSION['cart']);
     } else {
         $order_message = "Error: " . $conn->error;
-    }//(where it stops)
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -156,7 +129,7 @@ if (!empty($_SESSION['cart'])) {
     echo "<p>Subtotal: $" . number_format($subtotal, 2) . "</p>";
     echo "<p>Tax (6.625%): $" . number_format($tax, 2) . "</p>";
     echo "<h3>Total: $" . number_format($total, 2) . "</h3>";
-    echo "</div>" // Must add to only include on top rather than include cart-checkout-box
+    echo "</div>"; // Must add to only include on top rather than include cart-checkout-box
 ?>
 <div class = "cart-checkout-box">
     <h2>Checkout</h2>
