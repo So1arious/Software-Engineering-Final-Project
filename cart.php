@@ -22,7 +22,7 @@ if (isset($_GET['remove'])) {
     $id = $_GET['remove'];
     unset($_SESSION['cart'][$id]);
 }
-
+//
 // Process Checkout
 $order_message = "";
 if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
@@ -135,7 +135,7 @@ if (!empty($_SESSION['cart'])) {
         <input type="hidden" name="total" value="<?php echo $total; ?>">
         <input type="hidden" name="order_details" value="<?php echo $details_summary; ?>">
 
-        <input type="submit" name="checkout" value="Place Order">
+        <input type="button" name="checkout" value="Place Order" onclick="sendMail()">
     </form>
 </div>
 <?php
