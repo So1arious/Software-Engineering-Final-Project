@@ -135,7 +135,7 @@ if (!empty($_SESSION['cart'])) {
         <input type="hidden" name="total" value="<?php echo $total; ?>">
         <input type="hidden" name="order_details" value="<?php echo $details_summary; ?>">
 
-        <input type="button" name="checkout" value="Place Order" onclick="sendMail()">
+        <input type="button" value="Place Order" onclick="sendMail()">
     </form>
 </div>
 <?php
