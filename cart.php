@@ -50,6 +50,55 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
     } else {
         $order_message = "Error: " . $conn->error;
     }
+    // Check (then delete)
+    $order_message = "";
+if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
+    $customer_name = mysqli_real_escape_string($conn, $_POST['customer_name']);
+    $customer_email = mysqli_real_escape_string($conn, $_POST['customer_email']);
+    $shipping_address = mysqli_real_escape_string($conn, $_POST['shipping_address']);
+    $subtotal = (float)$_POST['subtotal'];
+    $tax = (float)$_POST['tax'];
+    $total = (float)$_POST['total'];
+    $order_details = mysqli_real_escape_string($conn, $_POST['order_details']);
+
+    // Insert order into database
+    $sql = "INSERT INTO orders (customer_name, customer_email, shipping_address, order_details, subtotal, tax, total)
+            VALUES ('$customer_name', '$customer_email', '$shipping_address', '$order_details', $subtotal, $tax, $total)";
+
+    if ($conn->query($sql) === TRUE) {
+        // Deduct stock for each item purchased
+        foreach ($_SESSION['cart'] as $pid => $qty) {
+            $pid = (int)$pid;
+            $qty = (int)$qty;
+            $update_sql = "UPDATE products SET stock_quantity = stock_quantity - $qty WHERE id = $pid";
+            $conn->query($update_sql);
+        }
+
+        // Send order confirmation email
+        $to = $_POST['customer_email'];
+        $subject = "Solfege Music Shop - Order Confirmation";
+        $message = "Hi " . $_POST['customer_name'] . ",\n\n"
+                 . "Thank you for your order from Solfege Music Shop!\n\n"
+                 . "Order Summary:\n"
+                 . $_POST['order_details'] . "\n\n"
+                 . "Subtotal: $" . number_format($subtotal, 2) . "\n"
+                 . "Tax (6.625%): $" . number_format($tax, 2) . "\n"
+                 . "Total Paid: $" . number_format($total, 2) . "\n\n"
+                 . "Shipping Address:\n" . $_POST['shipping_address'] . "\n\n"
+                 . "We appreciate your business!";
+        $headers = "From: noreply@solfegemusicshop.com";
+
+        if (@mail($to, $subject, $message, $headers)) {
+            $order_message = "Order placed successfully! A confirmation email has been sent to " . htmlspecialchars($_POST['customer_email']) . ".";
+        } else {
+            $order_message = "Order placed successfully! Thank you, " . htmlspecialchars($_POST['customer_name']) . ".";
+        }
+
+        // Clear cart session
+        unset($_SESSION['cart']);
+    } else {
+        $order_message = "Error: " . $conn->error;
+    }//(where it stops)
 }
 ?>
 <!DOCTYPE html>
