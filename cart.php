@@ -64,7 +64,7 @@ if (isset($_POST['checkout']) && !empty($_SESSION['cart'])) {
     <script type="text/javascript">
        (function(){
           emailjs.init({
-            publicKey: "YOUR_PUBLIC_KEY",
+            publicKey: "JGFbNK97FLEKvCIzh",
           });
        })();
     </script>
