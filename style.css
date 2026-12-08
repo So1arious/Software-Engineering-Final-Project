@@ -1,0 +1,157 @@
+:root {
+    /* Text */
+    --primary-color: #2c3e50;
+    /* Secondary Text color */
+    --accent-color: #ffffff;
+    --background-color: #ffc890;
+    --font-main: Arial, sans-serif;
+    --spacing: 20px;
+}
+
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  font-family: var(--font-main);
+  padding: var(--spacing);
+}
+
+.nav,
+.header-box {
+  background-color: #ff9d27;
+  border: 1px solid #000;
+  border-radius: 10px;
+  padding: 15px 30px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+ 
+.nav a,
+.header-box a {
+  color: #000;
+  font-weight: bold;
+  margin-right: var(--spacing);
+  text-decoration: none;
+}
+ 
+.nav a:hover,
+.header-box a:hover {
+  color: var(--accent-color);
+}
+ 
+/* Title */
+.intro-box {
+  background-color: #ffe8cc; 
+  border: 1px solid #000;
+  border-radius: 10px;
+  padding: 15px 25px;
+  margin-bottom: 20px;
+} 
+
+form {
+  color: var(--primary-color);
+  font-family: var(--font-main);
+  padding: var(--spacing);
+}
+ 
+input[type="text"],
+input[type="number"],
+input[type="password"],
+textarea,
+select {
+}
+ 
+input[type="submit"],
+button {
+}
+ 
+input[type="submit"]:hover,
+button:hover {
+}
+ 
+table {
+}
+/* meant for text of summary box */ 
+th, td {
+   border-bottom: 1px solid #ccc;
+   padding: 10px;
+   text-align: left;
+}
+ 
+tr:hover {
+}
+
+.shop-page, .cart-page {
+  font-family: var(--font-main);
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  padding: var(--spacing);
+}
+ 
+.product,
+.product-card {
+  width: 250px;
+  padding: 16px;
+  background-color: #ffe8cc;
+  border: 1px solid #000;
+  border-radius: 10px;
+  margin: 0 20px 20px 0;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  vertical-align: top;
+}
+ 
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+
+}
+ 
+.shop-page .product h3 {
+}
+ 
+.shop-page .product p {
+}
+ 
+.admin-page {
+}
+ 
+.admin-page table {
+}
+ 
+.admin-page form {
+}
+ 
+.cart-summary-box {
+  max-width: 500px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #000;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.cart-checkout-box {
+  max-width: 300px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #000;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+ 
+.cart-page .total {
+}
+ 
+.cart-page .checkout-btn {
+}
