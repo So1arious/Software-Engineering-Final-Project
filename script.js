@@ -9,7 +9,7 @@
 }  
 */
 
-unction sendMail() {
+function sendMail() {
   const form = document.getElementById("checkout-form");
 
   // Validate required fields (Full Name, Email, Shipping Address)
