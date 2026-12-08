@@ -1,10 +1,7 @@
 FROM php:8.2-apache
 
-# Install mysqli extension so connect.php can talk to MySQL
 RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
+RUN echo "DirectoryIndex shop.php" >> /etc/apache2/apache2.conf
 
-# Copy all project files into Apache's web folder
 COPY . /var/www/html/
-
-# Expose port 80
 EXPOSE 80
