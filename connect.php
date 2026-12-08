@@ -1,20 +1,18 @@
-/*
+
 <?php
-  $servername = "localhost";
-  $username = "root";
-  $password = "";
-  $dbname = "e-commerce";
+//  $servername = "localhost";
+//  $username = "root";
+//  $password = "";
+//  $dbname = "e-commerce";
 
   // Create connection
-  $conn = new mysqli($servername, $username, $password, $dbname);
+//  $conn = new mysqli($servername, $username, $password, $dbname);
 
   // Check connection
-  if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-  }
-?>
-*/
-<?php
+//  if ($conn->connect_error) {
+//    die("Connection failed: " . $conn->connect_error);
+//  }
+
 $servername = "YOUR_CLOUD_HOST";
 $username   = "YOUR_CLOUD_USERNAME";
 $password   = "YOUR_CLOUD_PASSWORD";
