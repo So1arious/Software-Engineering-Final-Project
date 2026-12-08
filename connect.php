@@ -13,11 +13,11 @@
 //    die("Connection failed: " . $conn->connect_error);
 //  }
 
-$servername = "YOUR_CLOUD_HOST";
-$username   = "YOUR_CLOUD_USERNAME";
-$password   = "YOUR_CLOUD_PASSWORD";
-$dbname     = "YOUR_CLOUD_DB_NAME";
-$port       = 3307; 
+$servername = "sql5.freesqldatabase.com";
+$username   = "sql5842242";
+$password   = "TwMqejK23h";
+$dbname     = "sql5842242";
+$port       = 3306; 
 
 $conn = new mysqli($servername, $username, $password, $dbname, $port);
 
