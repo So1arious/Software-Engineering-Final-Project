@@ -86,7 +86,7 @@ th, td {
 tr:hover {
 }
 
-.shop-page, .cart-page {
+.shop-page, .cart-page, .admin-page {
   font-family: var(--font-main);
   background-color: var(--background-color);
   color: var(--primary-color);
