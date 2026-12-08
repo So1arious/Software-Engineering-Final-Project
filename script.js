@@ -9,37 +9,43 @@
 }  
 */
 
-function sendMail() {
+unction sendMail() {
   const form = document.getElementById("checkout-form");
 
-  // Make sure required fields are filled out
+  // Validate required fields (Full Name, Email, Shipping Address)
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
   }
 
+  // Read values using the existing 'name' attributes in cart.php
   let parms = {
-    name: document.getElementById("name").value,
-    email: document.getElementById("email").value,
+    name: form.elements["customer_name"].value,
+    email: form.elements["customer_email"].value,
     subject: "Solfege Music Shop - Order Confirmation",
-    message: "Order Items: " + document.getElementById("order_details").value +
-             "\nTotal Paid: $" + document.getElementById("total").value +
-             "\nShipping Address: " + document.getElementById("shipping_address").value
+    message:
+      "Order Items: " + form.elements["order_details"].value +
+      "\nTotal Paid: $" + parseFloat(form.elements["total"].value).toFixed(2) +
+      "\nShipping Address: " + form.elements["shipping_address"].value
   };
+
+  function submitOrderToPHP() {
+    const checkoutInput = document.createElement("input");
+    checkoutInput.type = "hidden";
+    checkoutInput.name = "checkout";
+    checkoutInput.value = "Place Order";
+    form.appendChild(checkoutInput);
+    form.submit();
+  }
 
   emailjs.send("service_ixn3scv", "template_s6hejnv", parms)
     .then(function () {
       alert("Email Sent!!");
-
-      // Add hidden checkout input so PHP saves the order & clears the cart
-      const checkoutInput = document.createElement("input");
-      checkoutInput.type = "hidden";
-      checkoutInput.name = "checkout";
-      checkoutInput.value = "Place Order";
-      form.appendChild(checkoutInput);
-
-      form.submit();
-    }, function (error) {
-      alert("Failed to send email: " + JSON.stringify(error));
+      submitOrderToPHP();
+    })
+    .catch(function (error) {
+      console.error("EmailJS Error:", error);
+      alert("Email failed to send (check console/publicKey), saving order anyway.");
+      submitOrderToPHP();
     });
 }
