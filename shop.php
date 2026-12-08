@@ -2,16 +2,37 @@
 session_start();
 include('connect.php');
 
-// Filter by category using $_GET
-if (isset($_GET['category']) && $_GET['category'] != "") {
-    $category = mysqli_real_escape_string($conn, $_GET['category']);
-    $sql = "SELECT * FROM products WHERE category='$category'";
-} else {
-    $sql = "SELECT * FROM products";
+$selected_category = isset($_GET['category']) ? $_GET['category'] : '';
+$selected_sort     = isset($_GET['sort']) ? $_GET['sort'] : '';
+
+// safety
+$where_sql = "";
+if ($selected_category !== "") {
+    $category  = mysqli_real_escape_string($conn, $selected_category);
+    $where_sql = " WHERE category = '$category'";
 }
 
+// Sort
+switch ($selected_sort) {
+    case 'price_asc':
+        $order_sql = " ORDER BY price ASC";
+        break;
+    case 'price_desc':
+        $order_sql = " ORDER BY price DESC";
+        break;
+    case 'name_asc':
+        $order_sql = " ORDER BY name ASC";
+        break;
+    case 'name_desc':
+        $order_sql = " ORDER BY name DESC";
+        break;
+    default:
+        $order_sql = " ORDER BY id ASC";
+        break;
+}
+
+$sql    = "SELECT * FROM products" . $where_sql . $order_sql;
 $result = mysqli_query($conn, $sql);
-$selected_category = isset($_GET['category']) ? $_GET['category'] : '';
 ?>
 <!DOCTYPE html>
 <html>
@@ -29,7 +50,7 @@ $selected_category = isset($_GET['category']) ? $_GET['category'] : '';
 
 <div class="intro-box">
     <h1><i>Solfege Instrument Shop</i></h1>
-    <!-- Category Filter Form using $_GET -->
+    <!-- Category Filter & Sort Form using $_GET -->
     <form method="GET" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         Filter by Category:
         <select name="category">
@@ -45,7 +66,17 @@ $selected_category = isset($_GET['category']) ? $_GET['category'] : '';
             <!-- Keyboards -->
             <option value="Keyboards" <?php if ($selected_category == 'Keyboards') echo 'selected'; ?>>Keyboards</option>
         </select>
-        <input type="submit" value="Filter">
+
+        Sort by:
+        <select name="sort">
+            <option value="" <?php if ($selected_sort == '') echo 'selected'; ?>>Default</option>
+            <option value="price_asc" <?php if ($selected_sort == 'price_asc') echo 'selected'; ?>>Price: Low to High</option>
+            <option value="price_desc" <?php if ($selected_sort == 'price_desc') echo 'selected'; ?>>Price: High to Low</option>
+            <option value="name_asc" <?php if ($selected_sort == 'name_asc') echo 'selected'; ?>>Name: A to Z</option>
+            <option value="name_desc" <?php if ($selected_sort == 'name_desc') echo 'selected'; ?>>Name: Z to A</option>
+        </select>
+
+        <input type="submit" value="Apply">
     </form>
 </div>
 
@@ -79,5 +110,4 @@ $selected_category = isset($_GET['category']) ? $_GET['category'] : '';
 <?php mysqli_close($conn); ?>
 </body>
 </html>
-
 
